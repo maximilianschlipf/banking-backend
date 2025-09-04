@@ -173,31 +173,22 @@
     </dependencies>
 
     <build>
+        <finalName>SimplyTest-BankingServer</finalName>
         <plugins>
             <plugin>
-                <artifactId>
-                    maven-assembly-plugin
-                </artifactId>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <version>${spring.boot.version}</version>
                 <configuration>
-                    <finalName>
-                        SimplyTest-BankingServer
-                    </finalName>
-                    <archive>
-                        <manifest>
-                            <mainClass>
-                                com.simplytest.server.BankingServer
-                            </mainClass>
-                        </manifest>
-                    </archive>
-                    <descriptorRefs>
-                        <descriptorRef>
-                            jar-with-dependencies
-                        </descriptorRef>
-                    </descriptorRefs>
-                    <appendAssemblyId>
-                        false
-                    </appendAssemblyId>
+                    <mainClass>com.simplytest.server.BankingServer</mainClass>
                 </configuration>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>repackage</goal>
+                        </goals>
+                    </execution>
+                </executions>
             </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
